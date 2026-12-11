@@ -10,11 +10,15 @@ namespace MeltySynth
         internal static int DefaultBlockSize = 64;
         internal static int DefaultMaximumPolyphony = 64;
         internal static bool DefaultEnableReverbAndChorus = true;
+        internal static int DefaultChannelCount = 16;
+        internal static int DefaultPercussionChannel = 9;
 
         private int sampleRate;
         private int blockSize;
         private int maximumPolyphony;
         private bool enableReverbAndChorus;
+        private int channelCount;
+        private int percussionChannel;
 
         /// <summary>
         /// Initializes a new instance of synthesizer settings.
@@ -28,6 +32,8 @@ namespace MeltySynth
             this.blockSize = DefaultBlockSize;
             this.maximumPolyphony = DefaultMaximumPolyphony;
             this.enableReverbAndChorus = DefaultEnableReverbAndChorus;
+            this.channelCount = DefaultChannelCount;
+            this.percussionChannel = DefaultPercussionChannel;
         }
 
         private static void CheckSampleRate(int value)
@@ -103,6 +109,35 @@ namespace MeltySynth
         {
             get => enableReverbAndChorus;
             set => enableReverbAndChorus = value;
+        }
+
+        /// <summary>
+        /// Gets or sets the number of MIDI channels (16 by default; more are allowed, e.g. to
+        /// have a drum channel besides 16 melodic ones).
+        /// </summary>
+        public int ChannelCount
+        {
+            get => channelCount;
+
+            set
+            {
+                if (!(1 <= value && value <= 256))
+                {
+                    throw new ArgumentOutOfRangeException("The number of channels must be between 1 and 256.");
+                }
+                channelCount = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the percussion channel, whose bank numbers are offset by 128 (9, i.e.
+        /// MIDI channel 10, by default; -1 for none). Any channel can still select a drum kit
+        /// with bank 128.
+        /// </summary>
+        public int PercussionChannel
+        {
+            get => percussionChannel;
+            set => percussionChannel = value;
         }
     }
 }

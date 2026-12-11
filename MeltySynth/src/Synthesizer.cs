@@ -14,8 +14,8 @@ namespace MeltySynth
     /// </remarks>
     public sealed class Synthesizer : IAudioRenderer
     {
-        private static readonly int channelCount = 16;
-        private static readonly int percussionChannel = 9;
+        private readonly int channelCount;
+        private readonly int percussionChannel;
 
         private readonly SoundFont soundFont;
         private readonly int sampleRate;
@@ -101,6 +101,8 @@ namespace MeltySynth
             this.blockSize = settings.BlockSize;
             this.maximumPolyphony = settings.MaximumPolyphony;
             this.enableReverbAndChorus = settings.EnableReverbAndChorus;
+            this.channelCount = settings.ChannelCount;
+            this.percussionChannel = settings.PercussionChannel;
 
             minimumVoiceDuration = sampleRate / 500;
 

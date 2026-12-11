@@ -1,0 +1,9 @@
+{
+  "name": "com.sinshu.meltysynth",
+  "displayName": "MeltySynth",
+  "version": "2.4.1",
+  "unity": "2021.3",
+  "description": "A SoundFont MIDI synthesizer for .NET (https://github.com/sinshu/meltysynth), as a local Unity package (fork: configurable channel count and percussion channel).",
+  "license": "MIT",
+  "author": { "name": "Nobuaki Tanaka" }
+}
